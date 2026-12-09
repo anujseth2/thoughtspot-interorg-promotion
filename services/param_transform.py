@@ -52,7 +52,7 @@ def _strip_ref_fqns(doc: dict, typ: str) -> None:
     """Strip cluster/org-specific `fqn` from an object and its cross-object references so the
     import resolves them by obj_id on the TARGET org (a source fqn does not exist there and, if
     left in, can win over obj_id resolution and break the import). Names + obj_ids are kept.
-    Ported from the GSK cross-cluster transform; safe no-op when fqn isn't present.
+    Ported from an earlier cross-cluster transform; safe no-op when fqn isn't present.
       table/view/sql_view : the object's own fqn
       model/worksheet     : each table ref (tables / model_tables)
       answer              : model refs (tables[])
