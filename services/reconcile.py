@@ -14,7 +14,7 @@ target after the deploy (metadata/search per type) and derives the TRUTH per obj
     missing    — the name resolves to nothing and the new_id is absent (import said OK, but nothing landed)
 
 Reused by app.py Step 3 (Deploy) after a real (non-validate) import. Adapted to the inter-org
-ts_client (no GSK-specific calls).
+ts_client (no customer-specific calls).
 """
 from typing import Dict, List
 

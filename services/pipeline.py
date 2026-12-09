@@ -223,7 +223,7 @@ def _filename(doc: dict) -> str:
     base = doc.get("obj_id") or (doc.get(typ, {}) or {}).get("name", "object")
     # Use the FULL obj_id (the cross-org identity) as the filename base. Do NOT split on "__":
     # that was an intra-org area-tool convention (obj_id = base__area) and it collapses real
-    # names that contain "__" (e.g. DIM_BUREAU_ACCOUNTS__PRODUCER/__POLICY/__ACCOUNT all mapped
+    # names that contain "__" (e.g. DIM_ACCOUNTS__PRODUCER/__POLICY/__ACCOUNT all mapped
     # to one file -> tables silently overwritten in the release).
     base = re.sub(r"[^0-9A-Za-z]+", "_", base).strip("_").lower() or "object"
     return f"{base}.{typ}.tml"
@@ -381,7 +381,7 @@ def snapshot(source_org=None, tag=None, from_seed=False, object_ids=None,
     # ADDITIVE by design: a snapshot adds/updates the files it produces and leaves every OTHER
     # module's release files untouched. (We used to prune files not in this snapshot for a "full
     # replace" - but that deletes other modules when you promote a subset, e.g. snapshotting only
-    # Bureau wiped Claims/Underwriting. The GSK tool has always been additive; this matches it.
+    # one module wiped the others. The earlier cross-cluster tool has always been additive; this matches it.
     # Removing an object from a release is a deliberate act, not a side effect of promoting a subset.)
     pr_url = None
     if branch:                                  # open (or reuse) a PR into main for review/merge
